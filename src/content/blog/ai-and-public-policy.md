@@ -3,6 +3,7 @@ title: "The Intersection of AI and Public Policy"
 date: 2026-03-08
 description: "Studying both physics and political science gives a unique lens on one of the defining challenges of our time: how society governs artificial intelligence."
 tags: ["AI", "public-policy", "opinion"]
+draft: true
 ---
 
 One of the most rewarding aspects of pursuing degrees in both physics and political science is the ability to see technological challenges through multiple lenses. Nowhere is this more valuable than in thinking about artificial intelligence and its governance.

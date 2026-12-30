@@ -3,6 +3,7 @@ title: "An Introduction to Process Mining"
 date: 2026-03-10
 description: "What is process mining, why does it matter, and how can it transform the way organizations understand their workflows?"
 tags: ["research", "process-mining"]
+draft: true
 ---
 
 Process mining sits at the fascinating intersection of data science and business process management. It's a field that uses event log data — records of activities executed within information systems — to discover, monitor, and improve real-world processes.

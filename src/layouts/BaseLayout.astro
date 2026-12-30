@@ -1,65 +1,39 @@
 ---
+import '../styles/global.css';
+
 interface Props {
   title: string;
-  description?: string;
+  description: string;
 }
 
-const { title, description = "S. Vladimir Rodríguez — Physics & Political Science researcher based in Mexico City" } = Astro.props;
-
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
+const { title, description } = Astro.props;
+const home = Astro.url.pathname === '/';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={Astro.url.href} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <title>{title}</title>
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/images/vladimir.jpg', Astro.site).href} />
 </head>
 <body>
-  <Navbar />
-  <main>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar" aria-label="Main">
+    <div class="wrap">
+      <a href="/" aria-current={home ? 'page' : undefined}>Home</a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
     <slot />
   </main>
-  <Footer />
-
-  <script is:inline>
-    (function() {
-      function isInViewport(el) {
-        var rect = el.getBoundingClientRect();
-        return rect.top < window.innerHeight && rect.bottom > 0;
-      }
-
-      function revealVisible() {
-        document.querySelectorAll('.fade-in:not(.visible)').forEach(function(el) {
-          if (isInViewport(el)) {
-            el.classList.add('visible');
-          }
-        });
-      }
-
-      function init() {
-        revealVisible();
-        window.addEventListener('scroll', revealVisible, { passive: true });
-        window.addEventListener('resize', revealVisible, { passive: true });
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
-  </script>
 </body>
 </html>

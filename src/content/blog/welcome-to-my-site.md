@@ -3,6 +3,7 @@ title: "Welcome to My Personal Site"
 date: 2026-03-12
 description: "Launching my personal space on the web — a place for research updates, technical explorations, and thoughts on the intersection of technology and society."
 tags: ["personal", "announcement"]
+draft: true
 ---
 
 I'm excited to finally launch this personal site. After months of building, researching, and iterating, it feels great to have a dedicated space to share my work and ideas.
